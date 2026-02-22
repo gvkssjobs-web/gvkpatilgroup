@@ -1,0 +1,160 @@
+/* ✅ FULL FILE: components/IndiaMap.css */
+
+.map-container {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+
+  min-height: 280px;
+  height: clamp(280px, 70vw, 440px);
+}
+
+@media (min-width: 768px) {
+  .map-container {
+    min-height: 420px;
+    height: clamp(420px, 52vw, 620px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .map-container {
+    min-height: 520px;
+    height: clamp(520px, 34vw, 720px);
+  }
+}
+
+.map-inline-svg,
+.map-inline-svg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* States */
+.map-inline-svg path,
+#features path {
+  fill: #F2913F;
+  stroke: #8A393B;
+  stroke-width: 1;
+  transition: fill 0.12s cubic-bezier(0.4, 0, 0.2, 1),
+    stroke-width 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  contain: layout style paint;
+  will-change: fill, stroke-width;
+}
+
+/* Hover only when device supports hover */
+@media (hover: hover) {
+  .map-inline-svg path:hover,
+  #features path:hover {
+    fill: #8A393B;
+    stroke-width: 2;
+  }
+}
+
+/* JS hovered state (desktop) */
+.map-inline-svg path[data-state-hovered="true"],
+#features path[data-state-hovered="true"] {
+  fill: #8A393B !important;
+  stroke-width: 2;
+}
+
+/* Tap/Active state (mobile + tablet touch devices) */
+.map-inline-svg path[data-state-active="true"],
+#features path[data-state-active="true"] {
+  fill: #8A393B;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 2px 4px rgba(138, 57, 59, 0.25));
+}
+
+/* Pins */
+.pins-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none; /* overlay doesn't block state hover */
+}
+
+.pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto; /* pins can be hovered */
+  transition: opacity 0.2s ease-out;
+}
+
+.pin .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #8A393B;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px #F2913F, 0 2px 6px rgba(0, 0, 0, 0.22);
+  animation: pinPulse 2s ease-in-out infinite;
+}
+
+@keyframes pinPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.pin .label {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  background: rgba(0, 0, 0, 0.82);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+
+  opacity: 0;
+  transform-origin: bottom center;
+  transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ✅ IMPORTANT FIX:
+   Do NOT force transform here — JS applies unique transforms to avoid overlap */
+.is-visible {
+  opacity: 1 !important;
+}
+
+.is-hidden {
+  opacity: 0 !important;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .pin .dot {
+    width: 12px;
+    height: 12px;
+    border-width: 3px;
+  }
+
+  .pin.pin-active .dot {
+    background: #F2913F;
+    box-shadow: 0 0 0 4px rgba(242, 145, 63, 0.35),
+      0 6px 14px rgba(0, 0, 0, 0.22);
+  }
+
+  .pin .label {
+    font-size: 11px;
+    padding: 5px 9px;
+  }
+}
